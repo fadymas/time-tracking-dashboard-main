@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="sm:text-[1.81rem] md:text-[2.2rem] lg:text-[1rem]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Time tracking dashboard showing daily, weekly, and monthly activity statistics"
+    />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <!-- Google Fonts - Rubik with all weights -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./dist/style.min.css" />
+
+    <!-- JavaScript -->
+    <script src="./dist/main.js" defer></script>
+
+    <title>Frontend Mentor | Time tracking dashboard</title>
+  </head>
+
+  <!-- Main Application Body -->
+  <body
+    class="flex min-h-screen bg-[var(--Navy-950)] text-white font-[family-name:var(--main-font)] py-14 lg:py-[23vh] lg:place-content-center"
+  >
+    <!-- Dashboard Container - Main wrapper for the entire dashboard -->
+    <main
+      class="flex flex-col gap-15.5 w-full max-w-[20.5rem] mx-auto lg:flex-row lg:gap-7 lg:max-w-[69.5rem] lg:h-128"
+      role="main"
+      aria-label="Time tracking dashboard"
+    >
+      <!-- Profile Card - User profile and time period selector -->
+      <article
+        class="flex flex-col bg-[var(--Navy-900)] rounded-b-2xl profile-card"
+      >
+        <!-- Profile Header Section - User info and avatar -->
+        <section
+          id="report-for"
+          class="flex flex-row items-center gap-4 p-5.5 bg-[var(--Purple-600)] rounded-2xl grow-2 profile-card__header lg:flex-col lg:items-start lg:gap-10 lg:pt-8 lg:pb-20 lg:pl-7 lg:pr-20 lg:w-[calc(147px_+108px)]"
+        >
+          <!-- User Avatar -->
+          <img
+            src="./images/image-jeremy.png"
+            alt="Jeremy Robson profile picture"
+            class="w-16 border-3 border-solid border-white rounded-full profile-card__avatar lg:w-19"
+            loading="eager"
+          />
+
+          <!-- User Information Container -->
+          <div class="profile-card__info lg:flex lg:flex-col lg:gap-2">
+            <h1 class="text-[.9375rem] profile-card__label">Report for</h1>
+            <h2
+              class="text-2xl font-light profile-card__name lg:text-[2.4375rem]"
+            >
+              Jeremy<br class="hidden lg:block" />
+              Robson
+            </h2>
+          </div>
+        </section>
+
+        <!-- Time Period Selector - Navigation tabs for different time periods -->
+        <section
+          role="tablist"
+          aria-label="Select time period"
+          class="flex justify-between py-6 px-5.5 text-lg text-[var(--Purple-500)] profile-card__nav lg:flex-col lg:items-start lg:justify-around lg:py-0 lg:h-full"
+        >
+          <!-- Daily Tab -->
+          <button
+            role="tab"
+            aria-selected="true"
+            class="cursor-pointer transition-colors hover:text-white profile-card__tab text-white"
+            type="button"
+          >
+            Daily
+          </button>
+
+          <!-- Weekly Tab -->
+          <button
+            role="tab"
+            aria-selected="false"
+            class="cursor-pointer transition-colors hover:text-white profile-card__tab"
+            type="button"
+          >
+            Weekly
+          </button>
+
+          <!-- Monthly Tab -->
+          <button
+            role="tab"
+            aria-selected="false"
+            class="cursor-pointer transition-colors hover:text-white profile-card__tab"
+            type="button"
+          >
+            Monthly
+          </button>
+        </section>
+      </article>
+
+      <!-- Activity Cards Grid - Container for all activity tracking cards -->
+      <section
+        class="flex flex-col gap-15.5 dashboard__activity-grid lg:flex-wrap lg:flex-row lg:gap-10 lg:items-end transition-all duration-300 animate-pulse"
+        role="region"
+        aria-label="Activity tracking cards"
+      >
+        <!-- Work Activity Card -->
+        <article class="activity-card loading-activity-card">
+          <!-- Activity Icon Header - Colored background with activity icon -->
+          <div
+            class="bg-[var(--Orange-300)] activity-card__icon"
+            aria-hidden="true"
+          >
+            <img src="./images/icon-work.svg" alt="" />
+          </div>
+
+          <!-- Activity Header - Title and menu button -->
+          <section id="work" class="activity-card__header">
+            <h2 class="activity-card__title">Work</h2>
+            <button
+              aria-label="More options for Work"
+              class="transition-opacity hover:opacity-80 activity-card__menu"
+            tabindex="-1">
+              <img src="./images/icon-ellipsis.svg" alt="ellipsis" />
+            </button>
+          </section>
+
+          <!-- Activity Time Display - Current and previous time data -->
+          <section id="work-time" class="activity-card__time">
+            <h3 class="activity-card__current-time">32hrs</h3>
+            <p class="activity-card__previous-time">Last Week - 36hrs</p>
+          </section>
+        </article>
+
+        <!-- Play Activity Card -->
+        <article class="activity-card loading-activity-card">
+          <!-- Activity Icon Header -->
+          <div
+            class="bg-[var(--Blue-300)] activity-card__icon"
+            aria-hidden="true"
+          >
+            <img src="./images/icon-play.svg" alt="" />
+          </div>
+
+          <!-- Activity Header -->
+          <section id="play" class="activity-card__header">
+            <h2 class="activity-card__title">Play</h2>
+            <button
+              aria-label="More options for Play"
+              class="transition-opacity hover:opacity-80 activity-card__menu"
+            tabindex="-1">
+              <img src="./images/icon-ellipsis.svg" alt="ellipsis" />
+            </button>
+          </section>
+
+          <!-- Activity Time Display -->
+          <section id="play-time" class="activity-card__time">
+            <h3 class="activity-card__current-time">10hrs</h3>
+            <p class="activity-card__previous-time">Last Week - 8hrs</p>
+          </section>
+        </article>
+
+        <!-- Study Activity Card -->
+        <article class="activity-card loading-activity-card">
+          <!-- Activity Icon Header -->
+          <div
+            class="bg-[var(--Pink-400)] activity-card__icon"
+            aria-hidden="true"
+          >
+            <img src="./images/icon-study.svg" alt="" />
+          </div>
+
+          <!-- Activity Header -->
+          <section id="study" class="activity-card__header">
+            <h2 class="activity-card__title">Study</h2>
+            <button
+              aria-label="More options for Study"
+              class="transition-opacity hover:opacity-80 activity-card__menu"
+            tabindex="-1">
+              <img src="./images/icon-ellipsis.svg" alt="ellipsis" />
+            </button>
+          </section>
+
+          <!-- Activity Time Display -->
+          <section id="study-time" class="activity-card__time">
+            <h3 class="activity-card__current-time">4hrs</h3>
+            <p class="activity-card__previous-time">Last Week - 7hrs</p>
+          </section>
+        </article>
+
+        <!-- Exercise Activity Card -->
+        <article class="activity-card loading-activity-card">
+          <!-- Activity Icon Header -->
+          <div
+            class="bg-[var(--Green-400)] activity-card__icon"
+            aria-hidden="true"
+          >
+            <img src="./images/icon-exercise.svg" alt="" />
+          </div>
+
+          <!-- Activity Header -->
+          <section id="exercise" class="activity-card__header">
+            <h2 class="activity-card__title">Exercise</h2>
+            <button
+              aria-label="More options for Exercise"
+              class="transition-opacity hover:opacity-80 activity-card__menu"
+            tabindex="-1">
+              <img src="./images/icon-ellipsis.svg" alt="ellipsis" />
+            </button>
+          </section>
+
+          <!-- Activity Time Display -->
+          <section id="exercise-time" class="activity-card__time">
+            <h3 class="activity-card__current-time">4hrs</h3>
+            <p class="activity-card__previous-time">Last Week - 5hrs</p>
+          </section>
+        </article>
+
+        <!-- Social Activity Card -->
+        <article class="activity-card loading-activity-card">
+          <!-- Activity Icon Header -->
+          <div
+            class="bg-[var(--Purple-700)] activity-card__icon"
+            aria-hidden="true"
+          >
+            <img src="./images/icon-social.svg" alt="" />
+          </div>
+
+          <!-- Activity Header -->
+          <section id="social" class="activity-card__header">
+            <h2 class="activity-card__title">Social</h2>
+            <button
+              aria-label="More options for Social"
+              class="transition-opacity hover:opacity-80 activity-card__menu"
+            tabindex="-1">
+              <img src="./images/icon-ellipsis.svg" alt="ellipsis" />
+            </button>
+          </section>
+
+          <!-- Activity Time Display -->
+          <section id="social-time" class="activity-card__time">
+            <h3 class="activity-card__current-time">5hrs</h3>
+            <p class="activity-card__previous-time">Last Week - 10hrs</p>
+          </section>
+        </article>
+
+        <!-- Self Care Activity Card -->
+        <article class="activity-card loading-activity-card">
+          <!-- Activity Icon Header -->
+          <div
+            class="bg-[var(--Yellow-300)] activity-card__icon"
+            aria-hidden="true"
+          >
+            <img src="./images/icon-self-care.svg" alt="" />
+          </div>
+
+          <!-- Activity Header -->
+          <section id="self-care" class="activity-card__header">
+            <h2 class="activity-card__title">Self Care</h2>
+            <button
+              aria-label="More options for Self Care"
+              class="transition-opacity hover:opacity-80 activity-card__menu"
+            tabindex="-1">
+              <img src="./images/icon-ellipsis.svg" alt="ellipsis" />
+            </button>
+          </section>
+
+          <!-- Activity Time Display -->
+          <section id="self-care-time" class="activity-card__time">
+            <h3 class="activity-card__current-time">2hrs</h3>
+            <p class="activity-card__previous-time">Last Week - 2hrs</p>
+          </section>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

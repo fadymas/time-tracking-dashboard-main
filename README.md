@@ -31,7 +31,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: []()
+- Solution URL: [https://www.frontendmentor.io/solutions/responsive-time-tracking-dashboard-with-tailwind-and-json-data-6D6p1zW7_w](https://www.frontendmentor.io/solutions/responsive-time-tracking-dashboard-with-tailwind-and-json-data-6D6p1zW7_w)
 - Live Site URL: [https://fadymas.github.io/time-tracking-dashboard-main/](https://fadymas.github.io/time-tracking-dashboard-main/)
 
 ## My process
